@@ -49,6 +49,8 @@ const PRODUITS = [
     texte: "Bassins et cages, lots de poissons, qualité de l'eau, santé, écloserie, croissance, alimentation et récoltes." },
   { id: "maraichage", nom: "TSARI MARAÎCHAGE", activite: "Maraîchage", depot: "Tamtui/TAMTUI-MARAICHAGE-PRO", base: "TAMTUI-Maraichage-Pro", guide: "Guide-utilisateur-TSARI-MARAICHAGE.pdf", prefixe: "TMM-", couleur: "#c2561b", icone: "🥬",
     texte: "Parcelles et planches, semences et pépinière, cultures, protection, irrigation, fertilisation et récoltes successives." },
+  { id: "sanaa", nom: "TSARI SANA'A", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "TSARI-SANAA", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈",
+    texte: "Caisse et ventes, clients et crédits, stocks et achats, finances et comptabilité SYSCOHADA, paie, plan d'affaires et création d'entreprise, conseils calculés à partir de vos chiffres." },
 ];
 
 const gh = (...args) => execFileSync("gh", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -123,6 +125,7 @@ const PRODUITS_TRAD = {
     elevage: { activite: "Livestock", texte: "Livestock farmers, herds and animals, health and vaccinations, breeding, weighing, feeding, pastures and production." },
     pisciculture: { activite: "Fish farming", texte: "Ponds and cages, fish batches, water quality, health, hatchery, growth, feeding and harvests." },
     maraichage: { activite: "Market gardening", texte: "Plots and beds, seeds and nursery, crops, protection, irrigation, fertilisation and successive harvests." },
+    sanaa: { activite: "Start and run your business", texte: "Till and sales, customers and credit, stock and purchases, finances and SYSCOHADA accounting, payroll, business plan and company registration, advice calculated from your figures." },
   },
   ha: {
     sahel360: { activite: "Dukan ayyukanka a manhaja ɗaya", texte: "Haɗa manhajarka: noma, kiwo, kiwon kifi da lambu, yadda ka zaɓa, tare da tushe ɗaya (manoma, ma'aji, sayarwa, kuɗaɗe), alaƙa tsakanin ayyuka (taki, harawa, ruwan tafki…) da ribar kowane aiki. Yana ɗauko bayanan manhajojin TSARI 4.", activites: ["🌾 Noma", "🐄 Kiwo", "🐟 Kiwon kifi", "🥬 Lambu"] },
@@ -130,6 +133,7 @@ const PRODUITS_TRAD = {
     elevage: { activite: "Kiwo", texte: "Makiyaya, garkuna da dabbobi, lafiya da alluran rigakafi, haihuwa, auna nauyi, ciyarwa, makiyaya da samarwa." },
     pisciculture: { activite: "Kiwon kifi", texte: "Tafkuna da keji, rukunin kifaye, ingancin ruwa, lafiya, ƙyanƙyashe, girma, ciyarwa da girbi." },
     maraichage: { activite: "Lambu", texte: "Filaye da kunyoyi, iri da renon shuka, amfanin gona, kariya, ban ruwa, taki da girbi a jere." },
+    sanaa: { activite: "Kafa da gudanar da kasuwanci", texte: "Akwatin kuɗi da sayarwa, abokan ciniki da bashi, kaya da sayayya, kuɗi da lissafin SYSCOHADA, albashi, shirin kasuwanci da kafa kamfani, shawarwari daga lambobinku." },
   },
 };
 const T = {
