@@ -1,0 +1,19 @@
+{
+  "version": "1.0.2",
+  "notes": "TSARI SANA'A 1.0.2 : mises à jour automatiques activées et message plus clair en cas de problème. Vos données, votre licence et vos réglages sont conservés.",
+  "pub_date": "2026-12-14T09:22:41.706Z",
+  "platforms": {
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkdzQUd3d0drcVVHcllsV0VFbkhUNFlOb21QTXBLeXhzQUVuMTVhdzczVFlwaFRHbkdIWkMrUVQvc3p6enorWEZTakhCRmJDUnJCbFExSmticTRMSFEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjQwMTA0CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5nego5eUdxc1FoamlNL2VuNmVPNXBCZmVsNlBaNWRDYy9EU3ZEOEh1TnpCM0ppRThBMzh6Vk1BKzM4NHhXb0ZRSjkySGZuTTFnSGZNZkVyaUt2aWM5MmRCQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Mac.app.tar.gz"
+    },
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkdzQUd3d0drcVVHcllsV0VFbkhUNFlOb21QTXBLeXhzQUVuMTVhdzczVFlwaFRHbkdIWkMrUVQvc3p6enorWEZTakhCRmJDUnJCbFExSmticTRMSFEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjQwMTA0CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5nego5eUdxc1FoamlNL2VuNmVPNXBCZmVsNlBaNWRDYy9EU3ZEOEh1TnpCM0ppRThBMzh6Vk1BKzM4NHhXb0ZRSjkySGZuTTFnSGZNZkVyaUt2aWM5MmRCQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Mac.app.tar.gz"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkNVTUdhaXVMNWVGOFhQSXRMYzVBbnZmM0hrMmZsemNDR24rL2xwSVhIRzhOUnRCZnVlV3F2OVhtQzJMbWdYZFpHVmpyVEZMUWhwa3ZvaVVxdVI0R2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjM5ODQ4CWZpbGU6VFNBUkkgU0FOQUFfMS4wLjJfeDY0LXNldHVwLmV4ZQpTTE1WOHJEMFBqRlo0VEROc3k4MWZMd0RXZnZxKytlMnl3SHJWejg1YTE4NlF3RFBMYlhaYzRhNGk1UG02V3Y1cjdjOHFKcHg5dGgrbnpwUHhrWFVBUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Windows-installateur.exe"
+    }
+  }
+}

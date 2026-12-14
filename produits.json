@@ -75,18 +75,18 @@
     }
   },
   "sanaa": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "date": "2026-12-14",
-    "majAuto": false,
+    "majAuto": true,
     "windows": {
-      "nom": "TSARI-SANAA-1.0.1-Windows-installateur.exe",
+      "nom": "TSARI-SANAA-1.0.2-Windows-installateur.exe",
       "taille": "3,4 Mo",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.1-Windows-installateur.exe"
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Windows-installateur.exe"
     },
     "mac": {
-      "nom": "TSARI-SANAA-1.0.1-Mac-tous-modeles.dmg",
+      "nom": "TSARI-SANAA-1.0.2-Mac-tous-modeles.dmg",
       "taille": "9,8 Mo",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.1-Mac-tous-modeles.dmg"
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Mac-tous-modeles.dmg"
     }
   }
 }
