@@ -87,6 +87,12 @@
       "nom": "TSARI-SANAA-1.0.2-Mac-tous-modeles.dmg",
       "taille": "9,8 Mo",
       "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.0.2-Mac-tous-modeles.dmg"
+    },
+    "android": {
+      "version": "1.0.0",
+      "nom": "TSARI-SANAA-Android-1.0.0.apk",
+      "taille": "36,2 Mo",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-Android-1.0.0.apk"
     }
   }
 }
