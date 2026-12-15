@@ -49,7 +49,7 @@ const PRODUITS = [
     texte: "Bassins et cages, lots de poissons, qualité de l'eau, santé, écloserie, croissance, alimentation et récoltes." },
   { id: "maraichage", nom: "TSARI MARAÎCHAGE", activite: "Maraîchage", depot: "Tamtui/TAMTUI-MARAICHAGE-PRO", base: "TAMTUI-Maraichage-Pro", guide: "Guide-utilisateur-TSARI-MARAICHAGE.pdf", prefixe: "TMM-", couleur: "#c2561b", icone: "🥬",
     texte: "Parcelles et planches, semences et pépinière, cultures, protection, irrigation, fertilisation et récoltes successives." },
-  { id: "sanaa", nom: "TSARI SANA'A", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "TSARI-SANAA", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈",
+  { id: "sanaa", nom: "TSARI SANA'A", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "TSARI-SANAA", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
     texte: "Caisse et ventes, clients et crédits, stocks et achats, finances et comptabilité SYSCOHADA, paie, plan d'affaires et création d'entreprise, conseils calculés à partir de vos chiffres." },
 ];
 
@@ -98,6 +98,26 @@ for (const p of PRODUITS) {
   console.log(`✓ ${p.nom} ${version}${majAuto ? " (mise à jour automatique activée)" : ""}${SIMULATION ? " — simulation" : ""}`);
 }
 
+// Application Android (logiciels avec « android: true ») : l'APK est rangé par le dépôt privé dans une pré-version
+// « android-v<numéro> ». On copie le plus récent dans fichiers/<logiciel>/ (recopié aussi s'il a disparu).
+for (const p of PRODUITS.filter(x => x.android && etat[x.id])) {
+  let rel;
+  try { rel = JSON.parse(gh("api", `repos/${p.depot}/releases?per_page=30`)).find(x => x.tag_name.startsWith("android-v") && x.assets.some(a => a.name.endsWith(".apk"))); }
+  catch { rel = null; }
+  if (!rel) { console.log(`⚠ ${p.nom} Android : aucune version trouvée, ignoré.`); continue; }
+  const version = rel.tag_name.replace(/^android-v/, ""), apk = rel.assets.find(a => a.name.endsWith(".apk"));
+  const chemin = join(RACINE, "fichiers", p.id, apk.name);
+  if (etat[p.id].android?.version === version && existsSync(chemin)) { console.log(`= ${p.nom} Android ${version} déjà publié.`); continue; }
+  if (!SIMULATION) {
+    mkdirSync(join(RACINE, "fichiers", p.id), { recursive: true });
+    for (const f of readdirSync(join(RACINE, "fichiers", p.id))) if (f.endsWith(".apk")) rmSync(join(RACINE, "fichiers", p.id, f));
+    writeFileSync(chemin, execFileSync("gh", ["api", `repos/${p.depot}/releases/assets/${apk.id}`, "-H", "Accept: application/octet-stream"], { maxBuffer: 1 << 30 }));
+  }
+  etat[p.id].android = { version, nom: apk.name, taille: taille(apk.size), url: `${SITE}/fichiers/${p.id}/${apk.name}` };
+  change = true;
+  console.log(`✓ ${p.nom} Android ${version}${SIMULATION ? " — simulation" : ""}`);
+}
+
 // ---------- Page de téléchargement (français à la racine, anglais dans en/, haoussa dans ha/) ----------
 const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -106,13 +126,13 @@ const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&l
 const NUMEROS_RAPPEL = [["22782465440", "82 46 54 40"], ["22781355348", "81 35 53 48"]]; // WhatsApp et téléphone de TAMTUI SAHEL
 const MOBILE = {
   fr: { titre: "📱 Vous êtes sur téléphone", texte: "Les logiciels TSARI s'installent sur un <b>ordinateur Windows ou Mac</b>. Le fichier ne s'ouvrira pas sur ce téléphone.",
-    envoyer: "📨 M'envoyer le lien pour mon ordinateur", rappel: "💬 Être rappelé pour une démonstration", appeler: "📞 Appeler", appli: "📲 Découvrir l'application mobile", quandMeme: "Télécharger quand même",
+    envoyer: "📨 M'envoyer le lien pour mon ordinateur", rappel: "💬 Être rappelé pour une démonstration", appeler: "📞 Appeler", appli: "📲 Découvrir l'application mobile", android: n => `🤖 Installer l'application Android ${n}`, quandMeme: "Télécharger quand même",
     partage: "Lien pour installer les logiciels TSARI sur mon ordinateur : ", demande: "Bonjour TSARI, je souhaite une démonstration de vos logiciels.\nMon nom : \nMa structure : \nMa ville : \nLogiciel qui m'intéresse : " },
   en: { titre: "📱 You are on a phone", texte: "TSARI software installs on a <b>Windows or Mac computer</b>. The file will not open on this phone.",
-    envoyer: "📨 Send me the link for my computer", rappel: "💬 Get a call back for a demonstration", appeler: "📞 Call", appli: "📲 Discover the mobile app", quandMeme: "Download anyway",
+    envoyer: "📨 Send me the link for my computer", rappel: "💬 Get a call back for a demonstration", appeler: "📞 Call", appli: "📲 Discover the mobile app", android: n => `🤖 Install the ${n} Android app`, quandMeme: "Download anyway",
     partage: "Link to install TSARI software on my computer: ", demande: "Hello TSARI, I would like a demonstration of your software.\nMy name: \nMy organisation: \nMy city: \nSoftware I am interested in: " },
   ha: { titre: "📱 Kuna kan waya", texte: "Ana shigar da manhajojin TSARI a <b>kwamfuta ta Windows ko Mac</b>. Fayil ɗin ba zai buɗe a wannan wayar ba.",
-    envoyer: "📨 Aiko mini da hanyar don kwamfutata", rappel: "💬 A kira ni don nuni", appeler: "📞 Kira", appli: "📲 Gano manhajar waya", quandMeme: "Sauke duk da haka",
+    envoyer: "📨 Aiko mini da hanyar don kwamfutata", rappel: "💬 A kira ni don nuni", appeler: "📞 Kira", appli: "📲 Gano manhajar waya", android: n => `🤖 Saka manhajar Android ta ${n}`, quandMeme: "Sauke duk da haka",
     partage: "Hanyar shigar da manhajojin TSARI a kwamfutata: ", demande: "Sannu TSARI, ina son nuni na manhajojinku.\nSunana: \nƘungiyata: \nGaribina: \nManhajar da nake so: " },
 };
 const LANGUES = [{ code: "fr", nom: "FR", dossier: "" }, { code: "en", nom: "EN", dossier: "en/" }, { code: "ha", nom: "HA", dossier: "ha/" }];
@@ -143,7 +163,7 @@ const T = {
     atouts: ["✓ Fonctionne sans Internet", "✓ Windows et Mac", "✓ Français, anglais, haoussa", "✓ Essai gratuit 14 jours", "✓ Mises à jour automatiques", "✓ Sauvegarde quotidienne"],
     nouveau: "NOUVEAU", intelApple: "Intel et Apple", aPartir360: x => `À partir de <b>${x} FCFA</b> (GESTION, 2 activités)`, aPartir: x => `À partir de <b>${x} FCFA</b> (START)`,
     unePaye: "licence payée une seule fois", voirTarifs: "voir les tarifs", guide: "📘 Guide de l'utilisateur (PDF)", publie: (d, c) => `Publié le ${d} · code ordinateur <code>${c}</code>`,
-    installer: "1 · Installer", installerListe: ["<b>Windows</b> : lancez le fichier <code>.exe</code>. Si Windows affiche un avertissement : <i>Informations complémentaires › Exécuter quand même</i>.", "<b>Mac</b> : ouvrez le <code>.dmg</code>, glissez l'application dans <i>Applications</i>, puis au premier lancement : clic droit › <i>Ouvrir</i>.", "<b>Langue</b> : choisissez Français, English ou Hausa en haut de l'écran d'activation (ou dans Paramètres)."],
+    installer: "1 · Installer", installerListe: ["<b>Windows</b> : lancez le fichier <code>.exe</code>. Si Windows affiche un avertissement : <i>Informations complémentaires › Exécuter quand même</i>.", "<b>Mac</b> : ouvrez le <code>.dmg</code>, glissez l'application dans <i>Applications</i>, puis au premier lancement : clic droit › <i>Ouvrir</i>.", "<b>Langue</b> : choisissez Français, English ou Hausa en haut de l'écran d'activation (ou dans Paramètres).", "<b>Android</b> (TSARI SANA'A) : sur le téléphone, touchez le fichier <code>.apk</code>, autorisez l'installation si Android le demande, puis <i>Installer</i>."],
     essayer: "2 · Essayer puis activer", essayerListe: ["Cliquez sur <i>Essayer … pendant 14 jours</i> (START pour les logiciels métier, GESTION pour TSARI GWANI).", "Pour la version complète : <i>Copier le code</i> de l'ordinateur et envoyez-le à votre fournisseur TSARI.", "Importez le fichier de licence reçu : le logiciel est activé définitivement."],
     config: "Configuration conseillée", configListe: ["<b>Windows 10 ou 11 (64 bits)</b> — Windows 7 et 8 ne sont pas pris en charge", "macOS 11 et plus récent (Intel ou Apple)", "4 Go de mémoire, 500 Mo d'espace disque", "Écran de 1280 × 800 au minimum", "Internet uniquement pour la météo et les mises à jour"],
     tarifs: "Tarifs", tarifsIntro: "Licence <b>perpétuelle</b>, payée <b>une seule fois</b>, par ordinateur. Prix hors taxes, en FCFA. Pas d'abonnement : les mises à jour sont gratuites.",
@@ -162,7 +182,7 @@ const T = {
     atouts: ["✓ Works without Internet", "✓ Windows and Mac", "✓ French, English, Hausa", "✓ 14-day free trial", "✓ Automatic updates", "✓ Daily backup"],
     nouveau: "NEW", intelApple: "Intel and Apple", aPartir360: x => `From <b>${x} FCFA</b> (GESTION, 2 activities)`, aPartir: x => `From <b>${x} FCFA</b> (START)`,
     unePaye: "licence paid only once", voirTarifs: "see prices", guide: "📘 User guide (PDF, in French)", publie: (d, c) => `Published on ${d} · computer code <code>${c}</code>`,
-    installer: "1 · Install", installerListe: ["<b>Windows</b>: run the <code>.exe</code> file. If Windows shows a warning: <i>More info › Run anyway</i>.", "<b>Mac</b>: open the <code>.dmg</code>, drag the application into <i>Applications</i>, then on first launch: right-click › <i>Open</i>.", "<b>Language</b>: choose Français, English or Hausa at the top of the activation screen (or in Settings)."],
+    installer: "1 · Install", installerListe: ["<b>Windows</b>: run the <code>.exe</code> file. If Windows shows a warning: <i>More info › Run anyway</i>.", "<b>Mac</b>: open the <code>.dmg</code>, drag the application into <i>Applications</i>, then on first launch: right-click › <i>Open</i>.", "<b>Language</b>: choose Français, English or Hausa at the top of the activation screen (or in Settings).", "<b>Android</b> (TSARI SANA'A): on the phone, tap the <code>.apk</code> file, allow the installation if Android asks, then <i>Install</i>."],
     essayer: "2 · Try, then activate", essayerListe: ["Click <i>Try … for 14 days</i> (START for the single-activity software, GESTION for TSARI GWANI).", "For the full version: <i>Copy the code</i> of the computer and send it to your TSARI supplier.", "Import the licence file you receive: the software is permanently activated."],
     config: "Recommended configuration", configListe: ["<b>Windows 10 or 11 (64-bit)</b> — Windows 7 and 8 are not supported", "macOS 11 or later (Intel or Apple)", "4 GB of memory, 500 MB of disk space", "Screen of at least 1280 × 800", "Internet only for weather and updates"],
     tarifs: "Prices", tarifsIntro: "<b>Perpetual</b> licence, paid <b>only once</b>, per computer. Prices excluding tax, in FCFA. No subscription: updates are free.",
@@ -181,7 +201,7 @@ const T = {
     atouts: ["✓ Yana aiki ba tare da intanet ba", "✓ Windows da Mac", "✓ Faransanci, Turanci, Hausa", "✓ Gwaji kyauta na kwanaki 14", "✓ Sabuntawa ta atomatik", "✓ Ajiya ta yau da kullum"],
     nouveau: "SABO", intelApple: "Intel da Apple", aPartir360: x => `Daga <b>FCFA ${x}</b> (GESTION, ayyuka 2)`, aPartir: x => `Daga <b>FCFA ${x}</b> (START)`,
     unePaye: "lasisi da ake biya sau ɗaya kawai", voirTarifs: "duba farashi", guide: "📘 Jagorar mai amfani (PDF, da Faransanci)", publie: (d, c) => `An wallafa ranar ${d} · lambar kwamfuta <code>${c}</code>`,
-    installer: "1 · Saka", installerListe: ["<b>Windows</b>: buɗe fayil ɗin <code>.exe</code>. Idan Windows ya nuna gargaɗi: <i>Ƙarin bayani › Gudanar duk da haka</i>.", "<b>Mac</b>: buɗe <code>.dmg</code>, ja manhajar cikin <i>Applications</i>, sannan a farkon buɗewa: danna dama › <i>Buɗe</i>.", "<b>Harshe</b>: zaɓi Français, English ko Hausa a saman allon kunnawa (ko a Saituna)."],
+    installer: "1 · Saka", installerListe: ["<b>Windows</b>: buɗe fayil ɗin <code>.exe</code>. Idan Windows ya nuna gargaɗi: <i>Ƙarin bayani › Gudanar duk da haka</i>.", "<b>Mac</b>: buɗe <code>.dmg</code>, ja manhajar cikin <i>Applications</i>, sannan a farkon buɗewa: danna dama › <i>Buɗe</i>.", "<b>Harshe</b>: zaɓi Français, English ko Hausa a saman allon kunnawa (ko a Saituna).", "<b>Android</b> (TSARI SANA'A): a waya, taɓa fayil ɗin <code>.apk</code>, ba da izinin sakawa idan Android ta tambaya, sannan <i>Saka</i>."],
     essayer: "2 · Gwada sannan ka kunna", essayerListe: ["Danna <i>Gwada … na kwanaki 14</i> (START ga manhajojin fanni ɗaya, GESTION ga TSARI GWANI).", "Don cikakkiyar siga: <i>Kwafi lambar</i> kwamfutar ka aika wa mai ba ka TSARI.", "Shigo da fayil ɗin lasisin da ka karɓa: manhajar za ta kunna har abada."],
     config: "Saitin da aka ba da shawara", configListe: ["<b>Windows 10 ko 11 (64 bits)</b> — ba a tallafa wa Windows 7 da 8 ba", "macOS 11 ko sabo (Intel ko Apple)", "Ƙwaƙwalwa Go 4, wurin ajiya Mo 500", "Allo aƙalla 1280 × 800", "Intanet don yanayi da sabuntawa kawai"],
     tarifs: "Farashi", tarifsIntro: "Lasisin <b>dindindin</b>, ana biya <b>sau ɗaya kawai</b>, ga kowace kwamfuta. Farashi ba tare da haraji ba, a FCFA. Babu biyan wata-wata: sabuntawa kyauta ne.",
@@ -219,7 +239,7 @@ main{margin-top:-62px;padding:0 20px 50px}.grille{display:grid;grid-template-col
 .version{margin-left:auto;background:var(--vert-doux);color:var(--vert);font-weight:800;border-radius:99px;padding:5px 11px;font-size:13px}
 .carte p{color:#43524a;flex:1}.carte p.aPartir{flex:0;font-size:14px;margin:0 0 12px;color:#2c3a32}.carte p.aPartir a{color:var(--c)}.carte.vedette{grid-column:1/-1;position:relative;border-top-width:8px}.nouveau{position:absolute;top:-14px;right:22px;background:var(--c);color:#fff;font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:99px;padding:5px 12px}.puces{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.puces span{background:#f1ecf8;color:var(--c);border-radius:99px;padding:5px 11px;font-weight:700;font-size:13px}.boutons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bouton{display:block;text-decoration:none;text-align:center;background:var(--c);color:#fff;border-radius:12px;padding:12px 10px;font-weight:800}.bouton:hover{filter:brightness(1.1)}
-.bouton small{display:block;font-weight:600;opacity:.88;font-size:12px}.carte footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--gris)}
+.bouton.android{grid-column:1/-1}.bouton small{display:block;font-weight:600;opacity:.88;font-size:12px}.carte footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--gris)}
 code{background:#eef3ef;border-radius:5px;padding:1px 6px;font-weight:700}
 section.infos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
 .info{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:22px}.info h3{margin:0 0 10px;font-size:17px;color:var(--vert)}.info ol,.info ul{margin:0;padding-left:20px}.info li{margin:6px 0}
@@ -250,6 +270,7 @@ function page(L) {
     <div class="boutons">
       <a class="bouton" href="${e(s.windows.url)}" data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Windows" data-umami-event-langue="${L.code}">⊞ Windows <small>${e(s.windows.taille)} · .exe</small></a>
       <a class="bouton" href="${e(s.mac.url)}" data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Mac" data-umami-event-langue="${L.code}">🍎 Mac <small>${e(s.mac.taille)} · ${t.intelApple}</small></a>
+      ${s.android ? `<a class="bouton android" href="${e(s.android.url)}" data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Android" data-umami-event-langue="${L.code}">🤖 Android <small>${e(s.android.taille)} · .apk · v${e(s.android.version)}</small></a>` : ""}
     </div>
     <p class="aPartir">${DEVIS[L.code].carte} · ${t.unePaye} · <a href="#tarifs">${DEVIS[L.code].lien}</a></p>
     <footer>${guide ? `<a href="${r}guides/${e(guide)}" data-umami-event="guide" data-umami-event-logiciel="${e(p.nom)}">${t.guide}</a>` : ""}<span>${t.publie(dateLangue(s.date, L.code), p.prefixe)}</span></footer>
@@ -268,7 +289,8 @@ function page(L) {
     <p><a class="bouton devis" href="mailto:${e(CONTACT.email)}?subject=${encodeURIComponent(D.sujet)}" data-umami-event="devis" data-umami-event-langue="${L.code}">${D.bouton}</a> <span class="petit">📞 ${e(CONTACT.telephone)}</span></p>
   </section>`;
   const M = MOBILE[L.code];
-  const boutonsMobile = `<div class="mobBoutons">
+  const apks = PRODUITS.filter(p => etat[p.id]?.android).map(p => `<a class="mobB principal" href="${e(etat[p.id].android.url)}" data-apk data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Android" data-umami-event-langue="${L.code}">${M.android(e(p.nom))}</a>`).join("");
+  const boutonsMobile = `<div class="mobBoutons">${apks}
       <a class="mobB principal" href="#" data-envoyer data-umami-event="mobile-lien-envoye" data-umami-event-langue="${L.code}">${M.envoyer}</a>
       <p class="mobT">${M.rappel}</p><div class="mobDeux">${NUMEROS_RAPPEL.map(([n, aff]) => `<a class="mobB" href="https://wa.me/${n}?text=${encodeURIComponent(M.demande)}" target="_blank" rel="noopener" data-umami-event="mobile-rappel-demande" data-umami-event-numero="${aff}" data-umami-event-langue="${L.code}">WhatsApp<br><small>${aff}</small></a>`).join("")}</div>
       <p class="mobT">${M.appeler}</p><div class="mobDeux">${NUMEROS_RAPPEL.map(([n, aff]) => `<a class="mobB" href="tel:+${n}" data-umami-event="mobile-appel" data-umami-event-numero="${aff}">${aff}</a>`).join("")}</div></div>`; // lien vers l'application mobile retiré le 22 nov. 2026 (applications : plus tard)
@@ -283,7 +305,7 @@ function page(L) {
     document.addEventListener("click",function(ev){
       var envoyer=ev.target.closest("[data-envoyer]");
       if(envoyer){ev.preventDefault();if(navigator.share){navigator.share({title:"TSARI",text:texte,url:page}).catch(function(){});}else{location.href="https://wa.me/?text="+encodeURIComponent(texte);}return;}
-      var dl=ev.target.closest(".carte .boutons a.bouton, a.bouton.composant");
+      var dl=ev.target.closest(".carte .boutons a.bouton:not(.android), a.bouton.composant");
       if(dl&&!dl.dataset.confirme){ev.preventDefault();var fond=document.getElementById("mobFond");fond.hidden=false;
         document.getElementById("mobQuandMeme").onclick=function(e){e.preventDefault();fond.hidden=true;if(window.umami)umami.track("mobile-telechargement-quand-meme");location.href=dl.href;};
         if(window.umami)umami.track("mobile-telechargement-intercepte");}
