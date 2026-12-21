@@ -37,6 +37,8 @@ const DEVIS = {
 };
 const fcfa = n => n.toLocaleString("fr-FR").replace(/\u202f/g, " ");
 
+// « pageSeparee » : le logiciel garde ses fichiers et ses mises à jour ici, mais n'apparaît pas sur cette page
+// (GWANI JARI a sa propre page : gwanijari.com/telecharger, qui lit produits.json).
 const PRODUITS = [
   { id: "sahel360", nom: "TSARI GWANI", activite: "Toutes vos activités dans un seul logiciel", depot: "Tamtui/TAMTUI-SAHEL-360", base: "TAMTUI-SAHEL-360", guide: "Guide-utilisateur-TSARI-GWANI.pdf", prefixe: "TMS-", couleur: "#6b3fa0", icone: "🌍", vedette: true,
     texte: "Composez votre logiciel : cultures, élevage, pisciculture et maraîchage, au choix, avec un socle commun (producteurs, stocks, ventes, finances), les liens entre activités (fumier, fanes, eau des bassins…) et le bilan de rentabilité de chaque activité. Reprend les données des 4 logiciels TSARI.",
@@ -49,7 +51,7 @@ const PRODUITS = [
     texte: "Bassins et cages, lots de poissons, qualité de l'eau, santé, écloserie, croissance, alimentation et récoltes." },
   { id: "maraichage", nom: "TSARI MARAÎCHAGE", activite: "Maraîchage", depot: "Tamtui/TAMTUI-MARAICHAGE-PRO", base: "TAMTUI-Maraichage-Pro", guide: "Guide-utilisateur-TSARI-MARAICHAGE.pdf", prefixe: "TMM-", couleur: "#c2561b", icone: "🥬",
     texte: "Parcelles et planches, semences et pépinière, cultures, protection, irrigation, fertilisation et récoltes successives." },
-  { id: "sanaa", nom: "TSARI SANA'A", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "TSARI-SANAA", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
+  { id: "sanaa", nom: "GWANI JARI", pageSeparee: "https://gwanijari.com/telecharger/", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "TSARI-SANAA", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
     texte: "Caisse et ventes, clients et crédits, stocks et achats, finances et comptabilité SYSCOHADA, paie, plan d'affaires et création d'entreprise, conseils calculés à partir de vos chiffres." },
 ];
 
@@ -163,7 +165,7 @@ const T = {
     atouts: ["✓ Fonctionne sans Internet", "✓ Windows et Mac", "✓ Français, anglais, haoussa", "✓ Essai gratuit 1 mois", "✓ Mises à jour automatiques", "✓ Sauvegarde quotidienne"],
     nouveau: "NOUVEAU", intelApple: "Intel et Apple", aPartir360: x => `À partir de <b>${x} FCFA</b> (GESTION, 2 activités)`, aPartir: x => `À partir de <b>${x} FCFA</b> (START)`,
     unePaye: "licence payée une seule fois", voirTarifs: "voir les tarifs", guide: "📘 Guide de l'utilisateur (PDF)", publie: (d, c) => `Publié le ${d} · code ordinateur <code>${c}</code>`,
-    installer: "1 · Installer", installerListe: ["<b>Windows</b> : lancez le fichier <code>.exe</code>. Si Windows affiche un avertissement : <i>Informations complémentaires › Exécuter quand même</i>.", "<b>Mac</b> : ouvrez le <code>.dmg</code>, glissez l'application dans <i>Applications</i>, puis au premier lancement : clic droit › <i>Ouvrir</i>.", "<b>Langue</b> : choisissez Français, English ou Hausa en haut de l'écran d'activation (ou dans Paramètres).", "<b>Android</b> (TSARI SANA'A) : sur le téléphone, touchez le fichier <code>.apk</code>, autorisez l'installation si Android le demande, puis <i>Installer</i>."],
+    installer: "1 · Installer", installerListe: ["<b>Windows</b> : lancez le fichier <code>.exe</code>. Si Windows affiche un avertissement : <i>Informations complémentaires › Exécuter quand même</i>.", "<b>Mac</b> : ouvrez le <code>.dmg</code>, glissez l'application dans <i>Applications</i>, puis au premier lancement : clic droit › <i>Ouvrir</i>.", "<b>Langue</b> : choisissez Français, English ou Hausa en haut de l'écran d'activation (ou dans Paramètres)."],
     essayer: "2 · Essayer puis activer", essayerListe: ["Cliquez sur <i>Essayer … pendant 30 jours</i> (START pour les logiciels métier, GESTION pour TSARI GWANI).", "Pour la version complète : <i>Copier le code</i> de l'ordinateur et envoyez-le à votre fournisseur TSARI.", "Importez le fichier de licence reçu : le logiciel est activé définitivement."],
     config: "Configuration conseillée", configListe: ["<b>Windows 10 ou 11 (64 bits)</b> — Windows 7 et 8 ne sont pas pris en charge", "macOS 11 et plus récent (Intel ou Apple)", "4 Go de mémoire, 500 Mo d'espace disque", "Écran de 1280 × 800 au minimum", "Internet uniquement pour la météo et les mises à jour"],
     tarifs: "Tarifs", tarifsIntro: "Licence <b>perpétuelle</b>, payée <b>une seule fois</b>, par ordinateur. Prix hors taxes, en FCFA. Pas d'abonnement : les mises à jour sont gratuites.",
@@ -182,7 +184,7 @@ const T = {
     atouts: ["✓ Works without Internet", "✓ Windows and Mac", "✓ French, English, Hausa", "✓ 1-month free trial", "✓ Automatic updates", "✓ Daily backup"],
     nouveau: "NEW", intelApple: "Intel and Apple", aPartir360: x => `From <b>${x} FCFA</b> (GESTION, 2 activities)`, aPartir: x => `From <b>${x} FCFA</b> (START)`,
     unePaye: "licence paid only once", voirTarifs: "see prices", guide: "📘 User guide (PDF, in French)", publie: (d, c) => `Published on ${d} · computer code <code>${c}</code>`,
-    installer: "1 · Install", installerListe: ["<b>Windows</b>: run the <code>.exe</code> file. If Windows shows a warning: <i>More info › Run anyway</i>.", "<b>Mac</b>: open the <code>.dmg</code>, drag the application into <i>Applications</i>, then on first launch: right-click › <i>Open</i>.", "<b>Language</b>: choose Français, English or Hausa at the top of the activation screen (or in Settings).", "<b>Android</b> (TSARI SANA'A): on the phone, tap the <code>.apk</code> file, allow the installation if Android asks, then <i>Install</i>."],
+    installer: "1 · Install", installerListe: ["<b>Windows</b>: run the <code>.exe</code> file. If Windows shows a warning: <i>More info › Run anyway</i>.", "<b>Mac</b>: open the <code>.dmg</code>, drag the application into <i>Applications</i>, then on first launch: right-click › <i>Open</i>.", "<b>Language</b>: choose Français, English or Hausa at the top of the activation screen (or in Settings)."],
     essayer: "2 · Try, then activate", essayerListe: ["Click <i>Try … for 30 days</i> (START for the single-activity software, GESTION for TSARI GWANI).", "For the full version: <i>Copy the code</i> of the computer and send it to your TSARI supplier.", "Import the licence file you receive: the software is permanently activated."],
     config: "Recommended configuration", configListe: ["<b>Windows 10 or 11 (64-bit)</b> — Windows 7 and 8 are not supported", "macOS 11 or later (Intel or Apple)", "4 GB of memory, 500 MB of disk space", "Screen of at least 1280 × 800", "Internet only for weather and updates"],
     tarifs: "Prices", tarifsIntro: "<b>Perpetual</b> licence, paid <b>only once</b>, per computer. Prices excluding tax, in FCFA. No subscription: updates are free.",
@@ -201,7 +203,7 @@ const T = {
     atouts: ["✓ Yana aiki ba tare da intanet ba", "✓ Windows da Mac", "✓ Faransanci, Turanci, Hausa", "✓ Gwaji kyauta na wata ɗaya", "✓ Sabuntawa ta atomatik", "✓ Ajiya ta yau da kullum"],
     nouveau: "SABO", intelApple: "Intel da Apple", aPartir360: x => `Daga <b>FCFA ${x}</b> (GESTION, ayyuka 2)`, aPartir: x => `Daga <b>FCFA ${x}</b> (START)`,
     unePaye: "lasisi da ake biya sau ɗaya kawai", voirTarifs: "duba farashi", guide: "📘 Jagorar mai amfani (PDF, da Faransanci)", publie: (d, c) => `An wallafa ranar ${d} · lambar kwamfuta <code>${c}</code>`,
-    installer: "1 · Saka", installerListe: ["<b>Windows</b>: buɗe fayil ɗin <code>.exe</code>. Idan Windows ya nuna gargaɗi: <i>Ƙarin bayani › Gudanar duk da haka</i>.", "<b>Mac</b>: buɗe <code>.dmg</code>, ja manhajar cikin <i>Applications</i>, sannan a farkon buɗewa: danna dama › <i>Buɗe</i>.", "<b>Harshe</b>: zaɓi Français, English ko Hausa a saman allon kunnawa (ko a Saituna).", "<b>Android</b> (TSARI SANA'A): a waya, taɓa fayil ɗin <code>.apk</code>, ba da izinin sakawa idan Android ta tambaya, sannan <i>Saka</i>."],
+    installer: "1 · Saka", installerListe: ["<b>Windows</b>: buɗe fayil ɗin <code>.exe</code>. Idan Windows ya nuna gargaɗi: <i>Ƙarin bayani › Gudanar duk da haka</i>.", "<b>Mac</b>: buɗe <code>.dmg</code>, ja manhajar cikin <i>Applications</i>, sannan a farkon buɗewa: danna dama › <i>Buɗe</i>.", "<b>Harshe</b>: zaɓi Français, English ko Hausa a saman allon kunnawa (ko a Saituna)."],
     essayer: "2 · Gwada sannan ka kunna", essayerListe: ["Danna <i>Gwada … na kwanaki 30</i> (START ga manhajojin fanni ɗaya, GESTION ga TSARI GWANI).", "Don cikakkiyar siga: <i>Kwafi lambar</i> kwamfutar ka aika wa mai ba ka TSARI.", "Shigo da fayil ɗin lasisin da ka karɓa: manhajar za ta kunna har abada."],
     config: "Saitin da aka ba da shawara", configListe: ["<b>Windows 10 ko 11 (64 bits)</b> — ba a tallafa wa Windows 7 da 8 ba", "macOS 11 ko sabo (Intel ko Apple)", "Ƙwaƙwalwa Go 4, wurin ajiya Mo 500", "Allo aƙalla 1280 × 800", "Intanet don yanayi da sabuntawa kawai"],
     tarifs: "Farashi", tarifsIntro: "Lasisin <b>dindindin</b>, ana biya <b>sau ɗaya kawai</b>, ga kowace kwamfuta. Farashi ba tare da haraji ba, a FCFA. Babu biyan wata-wata: sabuntawa kyauta ne.",
@@ -262,7 +264,7 @@ footer.pied{text-align:center;color:var(--gris);font-size:13px;padding:30px 20px
 </style>`
 function page(L) {
   const t = T[L.code], r = L.dossier ? "../" : "";
-  const cartes = PRODUITS.filter(p => etat[p.id]).map(p => {
+  const cartes = PRODUITS.filter(p => etat[p.id] && !p.pageSeparee).map(p => {
     const s = etat[p.id], guide = guides.includes(p.guide) ? p.guide : guides.find(g => g.includes(p.base)), tr = { ...p, ...(PRODUITS_TRAD[L.code]?.[p.id] ?? {}) };
     return `<article class="carte${p.vedette ? " vedette" : ""}" style="--c:${p.couleur}">${p.vedette ? `<span class="nouveau">${t.nouveau}</span>` : ""}
     <header><span class="icone">${p.icone}</span><div><h2>${e(p.nom)}</h2><span class="activite">${e(tr.activite)}</span></div><span class="version">v${e(s.version)}</span></header>
@@ -289,7 +291,7 @@ function page(L) {
     <p><a class="bouton devis" href="mailto:${e(CONTACT.email)}?subject=${encodeURIComponent(D.sujet)}" data-umami-event="devis" data-umami-event-langue="${L.code}">${D.bouton}</a> <span class="petit">📞 ${e(CONTACT.telephone)}</span></p>
   </section>`;
   const M = MOBILE[L.code];
-  const apks = PRODUITS.filter(p => etat[p.id]?.android).map(p => `<a class="mobB principal" href="${e(etat[p.id].android.url)}" data-apk data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Android" data-umami-event-langue="${L.code}">${M.android(e(p.nom))}</a>`).join("");
+  const apks = PRODUITS.filter(p => etat[p.id]?.android && !p.pageSeparee).map(p => `<a class="mobB principal" href="${e(etat[p.id].android.url)}" data-apk data-umami-event="telechargement" data-umami-event-logiciel="${e(p.nom)}" data-umami-event-systeme="Android" data-umami-event-langue="${L.code}">${M.android(e(p.nom))}</a>`).join("");
   const boutonsMobile = `<div class="mobBoutons">${apks}
       <a class="mobB principal" href="#" data-envoyer data-umami-event="mobile-lien-envoye" data-umami-event-langue="${L.code}">${M.envoyer}</a>
       <p class="mobT">${M.rappel}</p><div class="mobDeux">${NUMEROS_RAPPEL.map(([n, aff]) => `<a class="mobB" href="https://wa.me/${n}?text=${encodeURIComponent(M.demande)}" target="_blank" rel="noopener" data-umami-event="mobile-rappel-demande" data-umami-event-numero="${aff}" data-umami-event-langue="${L.code}">WhatsApp<br><small>${aff}</small></a>`).join("")}</div>
