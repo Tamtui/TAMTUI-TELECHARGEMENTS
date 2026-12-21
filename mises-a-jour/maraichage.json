@@ -1,19 +1,19 @@
 {
-  "version": "1.2.0",
-  "notes": "Nouveau : « Messages aux membres » (éditions GESTION et supérieures). Préparez des SMS pour vos membres : assemblée, intrants, vente groupée, alertes, reçus de livraison. Le téléphone Android de la coopérative les envoie avec l'application TSARI Relais, sans Internet ; chaque membre les reçoit même sur un téléphone simple. Vos données, votre licence et vos réglages sont conservés.",
-  "pub_date": "2026-11-27T14:25:18.016Z",
+  "version": "1.3.0",
+  "notes": "Essai gratuit d'un mois. Sauvegarde automatique toutes les 5 minutes, et copie de vos données sur une clé USB ou dans Google Drive, OneDrive ou iCloud (Paramètres › Données et sauvegardes) : en cas de vol ou d'incendie, rien n'est perdu.",
+  "pub_date": "2026-12-21T19:57:39.671Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkhPT1FJODVjcE51ZmUyTk9yMnhvNzZOaTd6bG9jclR1dXU4dTJqNGR3TW5LWms2RGJOVGZPbmdKclN2TWlXYVc3MStzbGZEdmVHeEZmcnhJanQwa2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MDgzCWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0UuYXBwLnRhci5negpzdU1TaGZqT2dacjl5dTdDN1dnQjA2U0gzNEtmdm55b2ZHRkliWXFCN0xweWFHeko4d0tLTDNMLzZHRW8zNnVTQ3VJQS93eVpHWElxbnE1TlVxbXBDUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkFaazU1ZVdYTHc5aVVSTHhVeDlKdTZLOC9NbWpQQkIrb0NlODZwQUQ1MzhPcnBycUdQYVhpZS9nSFQ1Ulp0V01JQnczWWFPSWhkclY4R1dSL1JNZHdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMzY3CWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0UuYXBwLnRhci5negp1K0FtWkxlYys5ZnZFYXllbWU1OGlxTjJnMFBRMzdVL1pnN1dKZ0Y5YVBYUXQ0TFlGa25ZWmptQ3R6UEZpQnJCR0dHVjVpZFNhcmF2eElwOVlEZ0NCUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.3.0-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkhPT1FJODVjcE51ZmUyTk9yMnhvNzZOaTd6bG9jclR1dXU4dTJqNGR3TW5LWms2RGJOVGZPbmdKclN2TWlXYVc3MStzbGZEdmVHeEZmcnhJanQwa2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MDgzCWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0UuYXBwLnRhci5negpzdU1TaGZqT2dacjl5dTdDN1dnQjA2U0gzNEtmdm55b2ZHRkliWXFCN0xweWFHeko4d0tLTDNMLzZHRW8zNnVTQ3VJQS93eVpHWElxbnE1TlVxbXBDUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkFaazU1ZVdYTHc5aVVSTHhVeDlKdTZLOC9NbWpQQkIrb0NlODZwQUQ1MzhPcnBycUdQYVhpZS9nSFQ1Ulp0V01JQnczWWFPSWhkclY4R1dSL1JNZHdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMzY3CWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0UuYXBwLnRhci5negp1K0FtWkxlYys5ZnZFYXllbWU1OGlxTjJnMFBRMzdVL1pnN1dKZ0Y5YVBYUXQ0TFlGa25ZWmptQ3R6UEZpQnJCR0dHVjVpZFNhcmF2eElwOVlEZ0NCUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.3.0-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk16SXFkOU5TZm5CcUo2MkRTY01Fb3d6TjNTMk1PcS9wdXJQSSt3SE5qaEdzLzJZd1ppT3pnL0Fka1NqMm4vTHJPaTRSb2xyVWNnRXVQM1I4UkdZNXdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MTg4CWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0VfMS4yLjBfeDY0LXNldHVwLmV4ZQprNmtTVi9GMzVjdmJNZC94YzNTNzhtWU1JYnU5VHFmcjV2KzFZN1ZnR2U4dlg2Y0wwMldsZ3pMemZIN0VNcmhGOE10ZzR4dnVYZkF0L1Y3RmV2dkNEUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.2.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkRaWjhGUGlSQlQ5Y3VaeHZKeUxDWE1tOU1XQ1p6aXJDMlJkcXpYbjQyRUV1cXR2RUZJNGQrbWk2QjF5VGRVdU1WYUR5U2dvYVFSa1hPL3QwRmhmdlF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMzI0CWZpbGU6VFNBUkkgTUFSQcOOQ0hBR0VfMS4zLjBfeDY0LXNldHVwLmV4ZQp6eTVMZmt1SDhDbzZQK3NJOWdFTTgxZzZYaG1tRVhJa1Y4OFYyRmw5UmhNTWRNejNCNU5jMzVXWUxSMi9nZnE4WGNNcEI5Tm5PUDBMWUVFT3ZseHdBUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/maraichage/TAMTUI-Maraichage-Pro-1.3.0-Windows-installateur.exe"
     }
   }
 }

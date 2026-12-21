@@ -1,19 +1,19 @@
 {
-  "version": "1.2.0",
-  "notes": "Nouveau : « Messages aux membres » (éditions GESTION et supérieures). Préparez des SMS pour vos membres : assemblée, intrants, vente groupée, alertes, reçus de livraison. Le téléphone Android de la coopérative les envoie avec l'application TSARI Relais, sans Internet ; chaque membre les reçoit même sur un téléphone simple. Vos données, votre licence et vos réglages sont conservés.",
-  "pub_date": "2026-11-27T14:25:09.882Z",
+  "version": "1.3.0",
+  "notes": "Essai gratuit d'un mois. Sauvegarde automatique toutes les 5 minutes, et copie de vos données sur une clé USB ou dans Google Drive, OneDrive ou iCloud (Paramètres › Données et sauvegardes) : en cas de vol ou d'incendie, rien n'est perdu.",
+  "pub_date": "2026-12-21T19:57:33.491Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkhJdDFhUHVaZStscXh1YlV2YXpXekxySXZDVzBlS2RYbGV4bnp0TTlGYzFzVS9oSUV0cDdvbEdFcG1DaDM3bStjMzhpekVXZzRESzJPZ1BEdWdQZmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MjIzCWZpbGU6VFNBUkkgw4lMRVZBR0UuYXBwLnRhci5negp3OCthQ0tZaHZ3OEFkYUpsMHFOaHRkWXM1aFRqUjVFUjB6T2RGdUQ5OVltV3dONC9UVDZNakNWRFM1STd5Um53OGlnMHZXWC9Vb2p3UlJwV2lZNFdCdz09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk1XMlRXUjRQOGFSNnUvelV1b0ZnUzJEOFVwblVaUnpQYmRMTXJSVFc5YkJMc1lTWUZPUWNkamI1MjliNjk3dFpzN3dpekw1K1grcDB4OHN4N0VhRXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMjkwCWZpbGU6VFNBUkkgw4lMRVZBR0UuYXBwLnRhci5nego4UDVnQzJzbnFPcFErRnVNR0dFL0xwZUFITXMyZmd0U0liSjNzTWI1UEp1N2pwZTZyaXN6UnVlL092VVo3OUJ4YllmTFVWZzg5bFZld3daVHpWcTFEQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.3.0-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkhJdDFhUHVaZStscXh1YlV2YXpXekxySXZDVzBlS2RYbGV4bnp0TTlGYzFzVS9oSUV0cDdvbEdFcG1DaDM3bStjMzhpekVXZzRESzJPZ1BEdWdQZmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MjIzCWZpbGU6VFNBUkkgw4lMRVZBR0UuYXBwLnRhci5negp3OCthQ0tZaHZ3OEFkYUpsMHFOaHRkWXM1aFRqUjVFUjB6T2RGdUQ5OVltV3dONC9UVDZNakNWRFM1STd5Um53OGlnMHZXWC9Vb2p3UlJwV2lZNFdCdz09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk1XMlRXUjRQOGFSNnUvelV1b0ZnUzJEOFVwblVaUnpQYmRMTXJSVFc5YkJMc1lTWUZPUWNkamI1MjliNjk3dFpzN3dpekw1K1grcDB4OHN4N0VhRXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMjkwCWZpbGU6VFNBUkkgw4lMRVZBR0UuYXBwLnRhci5nego4UDVnQzJzbnFPcFErRnVNR0dFL0xwZUFITXMyZmd0U0liSjNzTWI1UEp1N2pwZTZyaXN6UnVlL092VVo3OUJ4YllmTFVWZzg5bFZld3daVHpWcTFEQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.3.0-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk1iQVBNRVRSbEFTc3ZiN3lHWU96V2Npbm83dmkxTFhhTHBkSktYbnB0dWFESHQ3aUkram1hMFJXR3RoMGhnS2Z6dmJ6cEs5bGRBaUdIcUI3S1pRMVFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg4ODExCWZpbGU6VFNBUkkgw4lMRVZBR0VfMS4yLjBfeDY0LXNldHVwLmV4ZQp6alJHdHR6ZC9yTWQ2ZWVyUHNsWk9mNkwwb2ZjQ3I0endPa3Q0OEJsYWVPTTZoQ0ZjNUxwbCtkUnowVitCOFcvWEx5TUgvNUJTbWNPTVpJU1pWQ1hCQT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.2.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkUwWUZJNWZKL2JBSlZWbzkvZTNoaVNoaHExNzh5cHpPdkpwUE10eGxhcFMwTDQyQm1WeUZkdUtDVDh6NHN1b3Q0WDZLVW1tU0NRY0FsTGk5L1JMc2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMzk0CWZpbGU6VFNBUkkgw4lMRVZBR0VfMS4zLjBfeDY0LXNldHVwLmV4ZQozN2ltVWFhNnErUjdzbC9EM0JxVkR2Vk81eG85UmUxZ0dNYWgwWEJ4YjlSYWlxQWYxa1pVYklHQ0hleE9tTG5JV055U3RBakRqQWVzdERBV1FNSWdEdz09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/elevage/TAMTUI-Elevage-Pro-1.3.0-Windows-installateur.exe"
     }
   }
 }

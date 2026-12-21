@@ -1,19 +1,19 @@
 {
-  "version": "1.3.0",
-  "notes": "Nouveau : « Messages aux membres » (éditions GESTION et supérieures). Préparez des SMS pour vos membres : assemblée, intrants, vente groupée, alertes, reçus de livraison. Le téléphone Android de la coopérative les envoie avec l'application TSARI Relais, sans Internet ; chaque membre les reçoit même sur un téléphone simple. Vos données, votre licence et vos réglages sont conservés.",
-  "pub_date": "2026-11-27T14:25:01.666Z",
+  "version": "1.4.0",
+  "notes": "Essai gratuit d'un mois. Sauvegarde automatique toutes les 5 minutes, et copie de vos données sur une clé USB ou dans Google Drive, OneDrive ou iCloud (Paramètres › Données et sauvegardes) : en cas de vol ou d'incendie, rien n'est perdu.",
+  "pub_date": "2026-12-21T19:57:27.279Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk9XU0N3dFFBT3VQSEJxYno1SEp6MVZCQWt1TXp2Vit1WUtYMWZVbFhYdlRSMm5HZmJmeXNNSnlHZEhiYUpKSXhmZ0FmL21Nc1Z1ZHRXTTdBK3JQV1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5Mzc1CWZpbGU6VFNBUkkgR1dBTkkuYXBwLnRhci5nego0WlJwNVphUStiaVovWHNsQzNudzlHSndWR1YxbEdZR09nQy90ZlZZMzhlR2Z2eHBmQkdtN1ExeG1aUUUxODZKaTB2MjVSdDYwSXZ1RC9Rd0h3R1hEUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.3.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkZ6cU5IVTB1QkRaREdpWDJHeGNQRVVzTnk3M0dlVWtFc0dCT2FwSWZMMlNCYS9GWndocWF5TTE2U0RGaGhSVXB3ZG8vWlNrS3VpMzBhYm9Wa3B0bmc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNDgxCWZpbGU6VFNBUkkgR1dBTkkuYXBwLnRhci5negpPaGcvR3RIM1orOWZRZ2doOTNaTUxpeVc2U2RHSVY0cTViSnU3RDdtSTNUMEt2OTllNDM1UXA0N092ZE5iUzFqR1VPV1ZiQ1UydHFwY1U3WXJNTzhCUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.4.0-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk9XU0N3dFFBT3VQSEJxYno1SEp6MVZCQWt1TXp2Vit1WUtYMWZVbFhYdlRSMm5HZmJmeXNNSnlHZEhiYUpKSXhmZ0FmL21Nc1Z1ZHRXTTdBK3JQV1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5Mzc1CWZpbGU6VFNBUkkgR1dBTkkuYXBwLnRhci5nego0WlJwNVphUStiaVovWHNsQzNudzlHSndWR1YxbEdZR09nQy90ZlZZMzhlR2Z2eHBmQkdtN1ExeG1aUUUxODZKaTB2MjVSdDYwSXZ1RC9Rd0h3R1hEUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.3.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkZ6cU5IVTB1QkRaREdpWDJHeGNQRVVzTnk3M0dlVWtFc0dCT2FwSWZMMlNCYS9GWndocWF5TTE2U0RGaGhSVXB3ZG8vWlNrS3VpMzBhYm9Wa3B0bmc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNDgxCWZpbGU6VFNBUkkgR1dBTkkuYXBwLnRhci5negpPaGcvR3RIM1orOWZRZ2doOTNaTUxpeVc2U2RHSVY0cTViSnU3RDdtSTNUMEt2OTllNDM1UXA0N092ZE5iUzFqR1VPV1ZiQ1UydHFwY1U3WXJNTzhCUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.4.0-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkJjbENIV1VqYnAxbHdSRU4xemZCTHZpRlVlTEROb0NUMVVjd2UzWmxJWm5FUnQvdStRbzFNWkxzU1BQNUtYaFdzUkNWclM2TUM1WXRGck1jMS9FWEFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg4NDA0CWZpbGU6VFNBUkkgR1dBTklfMS4zLjBfeDY0LXNldHVwLmV4ZQpKa3lLUUp0VWJSQ2pFOS9xRnJ1WTBJTGpVR1VMbUtCU293alFvaGgyb1cyZ2ZYT05sWXNsZWZvUEF5Y0lBblVLcFpPUm5sYU1lTU5hOGluZnlBZ21Cdz09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.3.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNlBPR2dadGZnLzVSaHBVRko4aEEyUW5pUzY2WUUzYjR6ZFBjcjB2c0JLSVArSUV6U21PYmtlVEozTjc0VGl5cjZHWnk4bGtTaytCcUdWSUljemtRY1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNDc2CWZpbGU6VFNBUkkgR1dBTklfMS40LjBfeDY0LXNldHVwLmV4ZQpYaXg3SlFxR25TOEtXMDI1SEFJTE02d2NUcDhqeUtRelF0a1pUMGZOQUZ4Rlp1emNkd0tpdGU5QW11Ykx3MklxNFpDUDJkMmxlVXllL1FRR3I3dUVDUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sahel360/TAMTUI-SAHEL-360-1.4.0-Windows-installateur.exe"
     }
   }
 }

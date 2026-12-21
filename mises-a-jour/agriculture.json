@@ -1,19 +1,19 @@
 {
-  "version": "2.3.0",
-  "notes": "Nouveau : « Messages aux membres » (éditions GESTION et supérieures). Préparez des SMS pour vos membres : assemblée, intrants, vente groupée, alertes, reçus de livraison. Le téléphone Android de la coopérative les envoie avec l'application TSARI Relais, sans Internet ; chaque membre les reçoit même sur un téléphone simple. Vos données, votre licence et vos réglages sont conservés.",
-  "pub_date": "2026-11-27T14:25:05.769Z",
+  "version": "2.4.0",
+  "notes": "Essai gratuit d'un mois. Sauvegarde automatique toutes les 5 minutes, et copie de vos données sur une clé USB ou dans Google Drive, OneDrive ou iCloud (Paramètres › Données et sauvegardes) : en cas de vol ou d'incendie, rien n'est perdu.",
+  "pub_date": "2026-12-21T19:57:30.289Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNklZanhzZ2xIVjVuR2k2YkNlUmNSYkdkZUR6YzZGU04vSVpSZmZnSnRpV01uMlFxdGNnOGNBRTlGYXRWSDl4WlA0M2hqYXQrcDhpK1JsR1lPMTY2L1FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MDQ1CWZpbGU6VFNBUkkgQUdSSUNVTFRVUkUuYXBwLnRhci5negpxZjk4U0VMbUg4RVh4T1N6YVR5TDVkR2w5THhGY2c0NG9LVTFMdHl6bHgzandDVzBXWTh4a1VSRkZFS0pqdjVoN2w3Ym5IWEFrdlZPM3ZBUTJOdzZCUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.3.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkZoTHBhSURaNll0WURQMFRrNFlXd25WYlN1UmxKMldYbktPT3Y3VVVBRWFaRWMvSWhDVldVRjU0V2ZZd2VadzNwemFPWUZrQWxXZDhTL2o2SXFzOHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNjYwCWZpbGU6VFNBUkkgQUdSSUNVTFRVUkUuYXBwLnRhci5negprZmd2b3ZIQ1phV1A2eDR6amwrZzM2TEQ4b3NUaGVyNDhhVEUzSkhabnMzRGthSTViSzZUdkNnYWY0UU5ZL1VTdnZvOTFHWUgvQVUyRFNDSkNrajhEQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.4.0-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNklZanhzZ2xIVjVuR2k2YkNlUmNSYkdkZUR6YzZGU04vSVpSZmZnSnRpV01uMlFxdGNnOGNBRTlGYXRWSDl4WlA0M2hqYXQrcDhpK1JsR1lPMTY2L1FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MDQ1CWZpbGU6VFNBUkkgQUdSSUNVTFRVUkUuYXBwLnRhci5negpxZjk4U0VMbUg4RVh4T1N6YVR5TDVkR2w5THhGY2c0NG9LVTFMdHl6bHgzandDVzBXWTh4a1VSRkZFS0pqdjVoN2w3Ym5IWEFrdlZPM3ZBUTJOdzZCUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.3.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkZoTHBhSURaNll0WURQMFRrNFlXd25WYlN1UmxKMldYbktPT3Y3VVVBRWFaRWMvSWhDVldVRjU0V2ZZd2VadzNwemFPWUZrQWxXZDhTL2o2SXFzOHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNjYwCWZpbGU6VFNBUkkgQUdSSUNVTFRVUkUuYXBwLnRhci5negprZmd2b3ZIQ1phV1A2eDR6amwrZzM2TEQ4b3NUaGVyNDhhVEUzSkhabnMzRGthSTViSzZUdkNnYWY0UU5ZL1VTdnZvOTFHWUgvQVUyRFNDSkNrajhEQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.4.0-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkMwWFllZzNZOWF3S1cxaDdFbFl5MDl2aEZGdExOTkNZT3kyOTV0c0ZSRERmYzNIaUJBUHgraitPWmF6R2Jjb0F3azYzbms3eGNvYktYY1N1SmtReHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MTk5CWZpbGU6VFNBUkkgQUdSSUNVTFRVUkVfMi4zLjBfeDY0LXNldHVwLmV4ZQo0b3kvSWdzSnp4dzlzQUVBaG1WbFlIL0hsQzZoOHBxSzdCTENwclhMLzIwZDhnNHV5VTVLS05KUmpCTzhReEZOVGhOSFRVenRiMHVGTWhsREJPYW5Edz09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.3.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNklmNE5mSHNjOTQ1Y3diUFBCMlU3UDVFbDZwOTlWMVpOa0pZYUZma2dpVjYvL21tbmVLWnNhdFBRbDdLSHBJeUhQUmViWnhRajY1TUhOZjE0RVkrNlE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyNTA1CWZpbGU6VFNBUkkgQUdSSUNVTFRVUkVfMi40LjBfeDY0LXNldHVwLmV4ZQpaYWtMYzBkWlJlc05MVlVCdnFZL2llRm5BVTVUQTZSay9FM1RnUDdnLy9qWk1vcnVURE4yajdZeEFWOGNpaUt3b1BKbms5dWZKY2ZKN1ZSenQyMCtDdz09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/agriculture/TAMTUI-Suite-Pro-2.4.0-Windows-installateur.exe"
     }
   }
 }

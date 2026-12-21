@@ -1,19 +1,19 @@
 {
-  "version": "1.2.0",
-  "notes": "Nouveau : « Messages aux membres » (éditions GESTION et supérieures). Préparez des SMS pour vos membres : assemblée, intrants, vente groupée, alertes, reçus de livraison. Le téléphone Android de la coopérative les envoie avec l'application TSARI Relais, sans Internet ; chaque membre les reçoit même sur un téléphone simple. Vos données, votre licence et vos réglages sont conservés.",
-  "pub_date": "2026-11-27T14:25:13.931Z",
+  "version": "1.3.0",
+  "notes": "Essai gratuit d'un mois. Sauvegarde automatique toutes les 5 minutes, et copie de vos données sur une clé USB ou dans Google Drive, OneDrive ou iCloud (Paramètres › Données et sauvegardes) : en cas de vol ou d'incendie, rien n'est perdu.",
+  "pub_date": "2026-12-21T19:57:36.690Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNktJZnpUaGdWV3kydm1CckZDZUNkZWpKVkd6MVlVWXNveGVkdzVGV0hITzY1cDZZV3BIKzU0WWZudmM1VkJkUjMzUnJZMG94Qk5LU1A3VFhLSUtjekE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg4OTUzCWZpbGU6VFNBUkkgQVFVQUNVTFRVUkUuYXBwLnRhci5negpsb0VGWC9NR20yTTBjSGNVQzBaMENzSzlSSDV1UFZ0VlNrbzFqUWNKNWpGbmVxa3hBK2ZXWmNEVXR3ekptcjJrTmxKdkNVOE9ReFhqdXBlRjJRMTFEUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk9ZU0svRmhzNkxBcjZLRHFBbWdjYjlEUU5ZS2NBN3E0LzBTRGpRRFVON2ZLbVJ0L3ROZFh2elZVR2RkYUZEL3RyclBIYUtuS3hTV3hHdjAwT0xJSWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyOTI0CWZpbGU6VFNBUkkgQVFVQUNVTFRVUkUuYXBwLnRhci5nego2S3VKcmFHMXVFaWh3cGZjeXNzTVlxelo2bjQ1SWpMaEN6Y0lxVWlpcUc5c1hhazdXc0U2YnJ0UWFKWDl5S1RlYlIyd3BZUkVhWFEyRlh6ckNJQkZEdz09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.3.0-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNktJZnpUaGdWV3kydm1CckZDZUNkZWpKVkd6MVlVWXNveGVkdzVGV0hITzY1cDZZV3BIKzU0WWZudmM1VkJkUjMzUnJZMG94Qk5LU1A3VFhLSUtjekE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg4OTUzCWZpbGU6VFNBUkkgQVFVQUNVTFRVUkUuYXBwLnRhci5negpsb0VGWC9NR20yTTBjSGNVQzBaMENzSzlSSDV1UFZ0VlNrbzFqUWNKNWpGbmVxa3hBK2ZXWmNEVXR3ekptcjJrTmxKdkNVOE9ReFhqdXBlRjJRMTFEUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.2.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk9ZU0svRmhzNkxBcjZLRHFBbWdjYjlEUU5ZS2NBN3E0LzBTRGpRRFVON2ZLbVJ0L3ROZFh2elZVR2RkYUZEL3RyclBIYUtuS3hTV3hHdjAwT0xJSWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyOTI0CWZpbGU6VFNBUkkgQVFVQUNVTFRVUkUuYXBwLnRhci5nego2S3VKcmFHMXVFaWh3cGZjeXNzTVlxelo2bjQ1SWpMaEN6Y0lxVWlpcUc5c1hhazdXc0U2YnJ0UWFKWDl5S1RlYlIyd3BZUkVhWFEyRlh6ckNJQkZEdz09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.3.0-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkhNNE5QZkFxRHhkUnNHUGhrZjZWeCtjLzVKTnN0QksvTElSS0Eza3FmbDRydEJoZE02LzVPd0NUSGI2Ykp5KzZ1aVhVakFQWHdEUkhkb0xpemxxaEFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1Nzg5MDkzCWZpbGU6VFNBUkkgQVFVQUNVTFRVUkVfMS4yLjBfeDY0LXNldHVwLmV4ZQptcjcvMlJQSUhsNjBWMG12RGJGeU1tT0pNellMckFyMWhZY0Yra0hWUzRQMzNkeEdjSkpUQXNpNm9XVU9CTnVaWEdlWlYxQTFJZ2kzczBnMEZOUkNCUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.2.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkh1RDdhTUpKV09iV2JJN0xLUSsvQnZiOGdkTmFxVjBXZEFVVmZ5MGFHZVVFdFp4cGs4UTl2dUkvS3B2Q2RPdFhkQ1ZYdThxWmJURVdqQ2ZYZ3B4TEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODgyMzQ1CWZpbGU6VFNBUkkgQVFVQUNVTFRVUkVfMS4zLjBfeDY0LXNldHVwLmV4ZQp1TmhyaWgvMzVmWG1Pcko2d0hnRXRBM3Jad2s1NnpPVkYyREVpSUgvVlZSOE1zakhkWDBrdnJmSmVtUTd2bTNSZkpwcWJablVyS2VPUFB6dStiUGdDQT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/pisciculture/TAMTUI-Pisciculture-Pro-1.3.0-Windows-installateur.exe"
     }
   }
 }
