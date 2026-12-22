@@ -51,7 +51,7 @@ const PRODUITS = [
     texte: "Bassins et cages, lots de poissons, qualité de l'eau, santé, écloserie, croissance, alimentation et récoltes." },
   { id: "maraichage", nom: "TSARI MARAÎCHAGE", activite: "Maraîchage", depot: "Tamtui/TAMTUI-MARAICHAGE-PRO", base: "TAMTUI-Maraichage-Pro", guide: "Guide-utilisateur-TSARI-MARAICHAGE.pdf", prefixe: "TMM-", couleur: "#c2561b", icone: "🥬",
     texte: "Parcelles et planches, semences et pépinière, cultures, protection, irrigation, fertilisation et récoltes successives." },
-  { id: "sanaa", nom: "GWANI JARI", pageSeparee: "https://gwanijari.com/telecharger/", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "GWANI-JARI", guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
+  { id: "sanaa", nom: "GWANI JARI", pageSeparee: "https://gwanijari.com/telecharger/", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "GWANI-JARI", androidManuel: true, guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
     texte: "Caisse et ventes, clients et crédits, stocks et achats, finances et comptabilité SYSCOHADA, paie, plan d'affaires et création d'entreprise, conseils calculés à partir de vos chiffres." },
 ];
 
@@ -94,7 +94,8 @@ for (const p of PRODUITS) {
     }
     rmSync(tmp, { recursive: true, force: true });
   }
-  etat[p.id] = { version, date: rel.published_at.slice(0, 10), majAuto,
+  const androidGarde = p.androidManuel ? etat[p.id]?.android : undefined;
+  etat[p.id] = { version, date: rel.published_at.slice(0, 10), majAuto, ...(androidGarde ? { android: androidGarde } : {}),
     windows: { nom: nomExe, taille: taille(actifs[nomExe].size), url: url(nomExe) }, mac: { nom: nomDmg, taille: taille(actifs[nomDmg].size), url: url(nomDmg) } };
   change = true;
   console.log(`✓ ${p.nom} ${version}${majAuto ? " (mise à jour automatique activée)" : ""}${SIMULATION ? " — simulation" : ""}`);
@@ -102,7 +103,8 @@ for (const p of PRODUITS) {
 
 // Application Android (logiciels avec « android: true ») : l'APK est rangé par le dépôt privé dans une pré-version
 // « android-v<numéro> ». On copie le plus récent dans fichiers/<logiciel>/ (recopié aussi s'il a disparu).
-for (const p of PRODUITS.filter(x => x.android && etat[x.id])) {
+// GWANI JARI téléphone 2.0 (dépôt GWANI-JARI-MOBILE, signé avec la clé de l'éditeur) : APK copié à la main, jamais remplacé ici.
+for (const p of PRODUITS.filter(x => x.android && !x.androidManuel && etat[x.id])) {
   let rel;
   try { rel = JSON.parse(gh("api", `repos/${p.depot}/releases?per_page=30`)).find(x => x.tag_name.startsWith("android-v") && x.assets.some(a => a.name.endsWith(".apk"))); }
   catch { rel = null; }
