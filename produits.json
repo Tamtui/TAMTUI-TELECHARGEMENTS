@@ -79,20 +79,20 @@
     "date": "2026-12-21",
     "majAuto": true,
     "windows": {
-      "nom": "TSARI-SANAA-1.1.0-Windows-installateur.exe",
+      "nom": "GWANI-JARI-1.1.0-Windows-installateur.exe",
       "taille": "3,3 Mo",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.1.0-Windows-installateur.exe"
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-1.1.0-Windows-installateur.exe"
     },
     "mac": {
-      "nom": "TSARI-SANAA-1.1.0-Mac-tous-modeles.dmg",
+      "nom": "GWANI-JARI-1.1.0-Mac-tous-modeles.dmg",
       "taille": "9,6 Mo",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.1.0-Mac-tous-modeles.dmg"
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-1.1.0-Mac-tous-modeles.dmg"
     },
     "android": {
       "version": "1.1.0",
-      "nom": "TSARI-SANAA-Android-1.1.0.apk",
+      "nom": "GWANI-JARI-Android-1.1.0.apk",
       "taille": "36,2 Mo",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-Android-1.1.0.apk"
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-Android-1.1.0.apk"
     }
   }
 }
