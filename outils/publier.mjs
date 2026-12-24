@@ -51,7 +51,7 @@ const PRODUITS = [
     texte: "Bassins et cages, lots de poissons, qualité de l'eau, santé, écloserie, croissance, alimentation et récoltes." },
   { id: "maraichage", nom: "TSARI MARAÎCHAGE", activite: "Maraîchage", depot: "Tamtui/TAMTUI-MARAICHAGE-PRO", base: "TAMTUI-Maraichage-Pro", guide: "Guide-utilisateur-TSARI-MARAICHAGE.pdf", prefixe: "TMM-", couleur: "#c2561b", icone: "🥬",
     texte: "Parcelles et planches, semences et pépinière, cultures, protection, irrigation, fertilisation et récoltes successives." },
-  { id: "sanaa", nom: "GWANI JARI", pageSeparee: "https://gwanijari.com/telecharger/", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "GWANI-JARI", androidManuel: true, guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
+  { id: "sanaa", nom: "GWANI JARI", pageSeparee: "https://gwanijari.com/telecharger/", activite: "Créer et gérer son entreprise", depot: "Tamtui/tsari-sana-a", base: "GWANI-JARI", baseFabrication: "TSARI-SANAA", androidManuel: true, guide: "Guide-utilisateur-TSARI-SANAA.pdf", prefixe: "TSN-", couleur: "#0180cb", icone: "📈", android: true,
     texte: "Caisse et ventes, clients et crédits, stocks et achats, finances et comptabilité SYSCOHADA, paie, plan d'affaires et création d'entreprise, conseils calculés à partir de vos chiffres." },
 ];
 
@@ -67,7 +67,9 @@ for (const p of PRODUITS) {
   try { rel = JSON.parse(gh("api", `repos/${p.depot}/releases/latest`)); }
   catch { console.log(`⚠ ${p.nom} : aucune version publiée pour l'instant (ou dépôt non lisible), ignoré.`); continue; }
   const version = rel.tag_name.replace(/^v/, "");
-  const actifs = Object.fromEntries(rel.assets.map(a => [a.name, a]));
+  // baseFabrication : nom donné par la fabrication (ex. TSARI-SANAA), publié sous le nom commercial (base).
+  const renommer = n => p.baseFabrication && n.startsWith(p.baseFabrication + "-") ? p.base + n.slice(p.baseFabrication.length) : n;
+  const actifs = Object.fromEntries(rel.assets.map(a => [renommer(a.name), a]));
   const nomExe = `${p.base}-${version}-Windows-installateur.exe`, nomDmg = `${p.base}-${version}-Mac-tous-modeles.dmg`, nomTar = `${p.base}-${version}-Mac.app.tar.gz`;
   if (!actifs[nomExe] || !actifs[nomDmg]) { console.log(`⚠ ${p.nom} ${version} : installateurs absents de la version privée, ignoré.`); continue; }
   const tag = `${p.id}-v${version}`;
@@ -79,7 +81,9 @@ for (const p of PRODUITS) {
     const motifs = [nomExe, nomDmg, ...(majAuto ? [`${nomExe}.sig`, nomTar, `${nomTar}.sig`] : [])];
     // Les installateurs sont déposés dans le site lui-même (fichiers/<logiciel>/), servi par GitHub Pages.
     const dossier = join(RACINE, "fichiers", p.id);
-    rmSync(dossier, { recursive: true, force: true }); mkdirSync(dossier, { recursive: true });
+    // On garde les APK Android (publiés à part) : seuls les anciens installateurs Windows / Mac sont retirés.
+    mkdirSync(dossier, { recursive: true });
+    for (const f of readdirSync(dossier)) if (!f.endsWith(".apk")) rmSync(join(dossier, f), { force: true });
     for (const m of motifs) {
       const contenu = execFileSync("gh", ["api", `repos/${p.depot}/releases/assets/${actifs[m].id}`, "-H", "Accept: application/octet-stream"], { maxBuffer: 1 << 30 });
       writeFileSync(join(m.endsWith(".sig") ? tmp : dossier, m), contenu);

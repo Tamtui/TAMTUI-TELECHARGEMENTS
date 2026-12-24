@@ -1,19 +1,19 @@
 {
-  "version": "1.1.0",
-  "notes": "GWANI JARI 1.1.0 : TSARI SANA'A devient GWANI JARI (nouveau nom, nouveau logo) et l'essai gratuit dure maintenant 1 mois. Vos données et votre licence sont conservées.",
-  "pub_date": "2026-12-21T22:01:32.115Z",
+  "version": "1.1.1",
+  "notes": "Nouvelle icône GWANI JARI.",
+  "pub_date": "2026-12-24T13:32:34.232Z",
   "platforms": {
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkkyb0JWVFp3TFJGdWpFQTVWYjFDN2tjZUtLS3RZZU9wdjRBK3RFTHNRa3o0bHczb0VkaEpwaTN2bkNHMDZNRlU0VFU0dUhtVlZiMlVvVGNxcWlYL1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODkwNDA1CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5negpUelNJSWZyR0dpTWdXZ1Btc1dLTDg5ZEkxWVljellPY2Y3cGxrdkpUczNkd1ZZQ1VhWU9GQ1Nva0NkbW5SVytCWmJWd0tybVVVeGRHWHJmQXNmTnRBUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.1.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNlBSeVFMa3pKYWVHYkliRzRiQVA1RjFDdVBIbE04RUh0Nmg4VDJhVFNlNE5KQWpsOFFlVUdWVk1LS3JuN0g5Tk1ydCs2SXlWVUppRVk0dDRXUEd0V1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE4NzE4CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5negpWbThuckN5dWNIWVRlMVU5WDkrNUtOMXNOQUNkbWg0eTdiUUpOb1dWTlRnemIwZ0k5RUtYNmJicjlEeHhBcGFtRjFUVnU0OGhlbDV1MzMrb29ka29EUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-1.1.1-Mac.app.tar.gz"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkkyb0JWVFp3TFJGdWpFQTVWYjFDN2tjZUtLS3RZZU9wdjRBK3RFTHNRa3o0bHczb0VkaEpwaTN2bkNHMDZNRlU0VFU0dUhtVlZiMlVvVGNxcWlYL1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODkwNDA1CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5negpUelNJSWZyR0dpTWdXZ1Btc1dLTDg5ZEkxWVljellPY2Y3cGxrdkpUczNkd1ZZQ1VhWU9GQ1Nva0NkbW5SVytCWmJWd0tybVVVeGRHWHJmQXNmTnRBUT09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.1.0-Mac.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNlBSeVFMa3pKYWVHYkliRzRiQVA1RjFDdVBIbE04RUh0Nmg4VDJhVFNlNE5KQWpsOFFlVUdWVk1LS3JuN0g5Tk1ydCs2SXlWVUppRVk0dDRXUEd0V1E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE4NzE4CWZpbGU6VFNBUkkgU0FOQUEuYXBwLnRhci5negpWbThuckN5dWNIWVRlMVU5WDkrNUtOMXNOQUNkbWg0eTdiUUpOb1dWTlRnemIwZ0k5RUtYNmJicjlEeHhBcGFtRjFUVnU0OGhlbDV1MzMrb29ka29EUT09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-1.1.1-Mac.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNk8wVjBoei85UlJ0U1g4aGw3RW1KWWE3aVNYU3R3SWZvQkQrUEozQlZUcTdMYlViaXJrV2tZL2t0d293ZlR1SUxwVVNNNkt1a29FUlZqUnpOVzZScHdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODkwMzU1CWZpbGU6VFNBUkkgU0FOQUFfMS4xLjBfeDY0LXNldHVwLmV4ZQpFZksvTU05b3cwMDRrSEUzV09FaFBLVnRaSXFMVkxqbXhURmRoT05RTHo0UndOSVlUeFh6UTV2YWprM0sxZDNNSjlJMGJqVXB1Q0pRNTg3U244c0tBZz09Cg==",
-      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/TSARI-SANAA-1.1.0-Windows-installateur.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTSjYyKy85eHIrNkR6cmRnM1VJempoSE16M05PeWxOUjVLU2oyRlAwRExiL2pkcUhrWTlyL09MeWdhTzM2NDF3OWtxVkVDU1hLVDBOYUtlRlRDQ0VWb0RIYmFJRDFMV1F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTE4NDE5CWZpbGU6VFNBUkkgU0FOQUFfMS4xLjFfeDY0LXNldHVwLmV4ZQpHNVd2NEdHcHY3S2FuSmhVZU1SSGFacjRyKzVXRCtUVEhQUHY3OHI4OUlTRFd4MDZDTGlZY3RCZGlGY1RNRFUyVjJ2SHBtY1ova3UvQ21JR2o4cXFCdz09Cg==",
+      "url": "https://tamtui.github.io/TAMTUI-TELECHARGEMENTS/fichiers/sanaa/GWANI-JARI-1.1.1-Windows-installateur.exe"
     }
   }
 }
