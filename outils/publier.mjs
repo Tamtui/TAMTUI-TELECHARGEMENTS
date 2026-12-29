@@ -71,28 +71,30 @@ for (const p of PRODUITS) {
   const renommer = n => p.baseFabrication && n.startsWith(p.baseFabrication + "-") ? p.base + n.slice(p.baseFabrication.length) : n;
   const actifs = Object.fromEntries(rel.assets.map(a => [renommer(a.name), a]));
   const nomExe = `${p.base}-${version}-Windows-installateur.exe`, nomDmg = `${p.base}-${version}-Mac-tous-modeles.dmg`, nomTar = `${p.base}-${version}-Mac.app.tar.gz`;
-  if (!actifs[nomExe] || !actifs[nomDmg]) { console.log(`⚠ ${p.nom} ${version} : installateurs absents de la version privée, ignoré.`); continue; }
+  // La version Mac est facultative : sans elle, la page garde le dernier installateur Mac publié.
+  const avecMac = Boolean(actifs[nomDmg]);
+  if (!actifs[nomExe] || (!avecMac && !etat[p.id]?.mac)) { console.log(`⚠ ${p.nom} ${version} : installateurs absents de la version privée, ignoré.`); continue; }
   const tag = `${p.id}-v${version}`;
   const url = n => `${SITE}/fichiers/${p.id}/${n}`;
   if (etat[p.id]?.version === version) { console.log(`= ${p.nom} ${version} déjà publié.`); continue; }
-  const majAuto = Boolean(actifs[`${nomExe}.sig`] && actifs[nomTar] && actifs[`${nomTar}.sig`]);
+  const majAuto = Boolean(actifs[`${nomExe}.sig`] && (!avecMac || (actifs[nomTar] && actifs[`${nomTar}.sig`])));
   if (!SIMULATION) {
     const tmp = join("/tmp", `publication-${p.id}-${version}`); rmSync(tmp, { recursive: true, force: true }); mkdirSync(tmp);
-    const motifs = [nomExe, nomDmg, ...(majAuto ? [`${nomExe}.sig`, nomTar, `${nomTar}.sig`] : [])];
+    const motifs = [nomExe, ...(avecMac ? [nomDmg] : []), ...(majAuto ? [`${nomExe}.sig`, ...(avecMac ? [nomTar, `${nomTar}.sig`] : [])] : [])];
     // Les installateurs sont déposés dans le site lui-même (fichiers/<logiciel>/), servi par GitHub Pages.
     const dossier = join(RACINE, "fichiers", p.id);
     // On garde les APK Android (publiés à part) : seuls les anciens installateurs Windows / Mac sont retirés.
     mkdirSync(dossier, { recursive: true });
-    for (const f of readdirSync(dossier)) if (!f.endsWith(".apk")) rmSync(join(dossier, f), { force: true });
+    for (const f of readdirSync(dossier)) if (!f.endsWith(".apk") && (avecMac || !/-Mac(-tous-modeles\.dmg|\.app\.tar\.gz)$/.test(f))) rmSync(join(dossier, f), { force: true });
     for (const m of motifs) {
       const contenu = execFileSync("gh", ["api", `repos/${p.depot}/releases/assets/${actifs[m].id}`, "-H", "Accept: application/octet-stream"], { maxBuffer: 1 << 30 });
       writeFileSync(join(m.endsWith(".sig") ? tmp : dossier, m), contenu);
     }
     if (majAuto) {
       const sig = n => readFileSync(join(tmp, n), "utf8").trim();
-      const mac = { signature: sig(`${nomTar}.sig`), url: url(nomTar) };
+      const mac = avecMac ? { signature: sig(`${nomTar}.sig`), url: url(nomTar) } : null;
       const manifeste = { version, notes: process.env.NOTES?.trim() || `${p.nom} ${version} : améliorations et corrections. Vos données et votre licence sont conservées.`, pub_date: new Date().toISOString(),
-        platforms: { "darwin-x86_64": mac, "darwin-aarch64": mac, "windows-x86_64": { signature: sig(`${nomExe}.sig`), url: url(nomExe) } } };
+        platforms: { ...(mac ? { "darwin-x86_64": mac, "darwin-aarch64": mac } : {}), "windows-x86_64": { signature: sig(`${nomExe}.sig`), url: url(nomExe) } } };
       mkdirSync(join(RACINE, "mises-a-jour"), { recursive: true });
       writeFileSync(join(RACINE, "mises-a-jour", `${p.id}.json`), JSON.stringify(manifeste, null, 2) + "\n");
     }
@@ -100,7 +102,7 @@ for (const p of PRODUITS) {
   }
   const androidGarde = p.androidManuel ? etat[p.id]?.android : undefined;
   etat[p.id] = { version, date: rel.published_at.slice(0, 10), majAuto, ...(androidGarde ? { android: androidGarde } : {}),
-    windows: { nom: nomExe, taille: taille(actifs[nomExe].size), url: url(nomExe) }, mac: { nom: nomDmg, taille: taille(actifs[nomDmg].size), url: url(nomDmg) } };
+    windows: { nom: nomExe, taille: taille(actifs[nomExe].size), url: url(nomExe) }, mac: avecMac ? { nom: nomDmg, taille: taille(actifs[nomDmg].size), url: url(nomDmg) } : etat[p.id].mac };
   change = true;
   console.log(`✓ ${p.nom} ${version}${majAuto ? " (mise à jour automatique activée)" : ""}${SIMULATION ? " — simulation" : ""}`);
 }
